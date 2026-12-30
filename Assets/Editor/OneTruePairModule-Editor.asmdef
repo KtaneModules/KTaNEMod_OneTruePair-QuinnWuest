@@ -1,0 +1,10 @@
+{
+  "name": "OneTruePairModule-Editor",
+  "references": [
+    "OneTruePairModule"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": []
+}
