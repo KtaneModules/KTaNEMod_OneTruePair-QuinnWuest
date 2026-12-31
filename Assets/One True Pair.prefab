@@ -2378,6 +2378,33 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 85236f0d20cc529469ec0ecdbd280a1a, type: 3}
   - {fileID: 21300000, guid: 794ac34f73d043d4f8bc7abea17651e9, type: 3}
   - {fileID: 21300000, guid: 1c8d2e7cd0065d84c83d6c4e2affb0d5, type: 3}
+  GreenLetterSprites:
+  - {fileID: 21300000, guid: efb35ea8fd06f7146bcbb34ed5e26f27, type: 3}
+  - {fileID: 21300000, guid: 5af10c3cb76d29c45aaf14aae68e7828, type: 3}
+  - {fileID: 21300000, guid: 86ac2509bdc6b8b418ef29f745061f66, type: 3}
+  - {fileID: 21300000, guid: 7569e0760a206724abab124853fd2b79, type: 3}
+  - {fileID: 21300000, guid: 7050bffce0af27140a82cc04aae5ed65, type: 3}
+  - {fileID: 21300000, guid: 9af3e4029eefd934aa28e11abcf9ae7b, type: 3}
+  - {fileID: 21300000, guid: a55109ef6d712284fb2e0c5198c6b43f, type: 3}
+  - {fileID: 21300000, guid: 1e1b16833ab99cf47a3554960421c0dd, type: 3}
+  - {fileID: 21300000, guid: 61f043f7986886d469a25435c3e2e422, type: 3}
+  - {fileID: 21300000, guid: 7d0692f5dac4ec647adbc156060b348e, type: 3}
+  - {fileID: 21300000, guid: 643c9909b6c70344c8ddaf2d8af4eab2, type: 3}
+  - {fileID: 21300000, guid: b0877bd3d43c0344eba2fc3dadc2bb8c, type: 3}
+  - {fileID: 21300000, guid: 1fe1151819585954893d34e73993f466, type: 3}
+  - {fileID: 21300000, guid: 47c1dcd525a4e1c4eab1d92193cffe22, type: 3}
+  - {fileID: 21300000, guid: c234e6ef223d9de4cab064c0e1dda2d2, type: 3}
+  - {fileID: 21300000, guid: 38f344aa35e6e544c9a6cace5e1c0d5d, type: 3}
+  - {fileID: 21300000, guid: e2e8568e653a4b14892866e60c3c3983, type: 3}
+  - {fileID: 21300000, guid: 28b95e78ad61f1a4e86bed1bbcd4c06c, type: 3}
+  - {fileID: 21300000, guid: 8137e70aa158c5443bd87ca77d35a0b1, type: 3}
+  - {fileID: 21300000, guid: 8c8094bae093aba458c07b03950ec58f, type: 3}
+  - {fileID: 21300000, guid: 1e9e3d3b265f4a74d8ecfce9e59fccb0, type: 3}
+  - {fileID: 21300000, guid: b42c5bd5c7e65e346a6ed4106a1b615e, type: 3}
+  - {fileID: 21300000, guid: 9e8d19ff7d6aaa242ae6faff17cb404c, type: 3}
+  - {fileID: 21300000, guid: ed2f291b31b718b46b4b6686ef6b94f1, type: 3}
+  - {fileID: 21300000, guid: c4d0170664d658342956be9eeab8036d, type: 3}
+  - {fileID: 21300000, guid: 191cdd81e1639ed46a176bc9339274aa, type: 3}
 --- !u!114 &114230171591862998
 MonoBehaviour:
   m_ObjectHideFlags: 1

@@ -53,22 +53,37 @@ public class OneTruePairScript : MonoBehaviour
     private static readonly int[][] _trueDistributions =
     {
         new[] { 2, 1, 1, 1, 1, 1, 1 },
+        new[] { 2, 1, 1, 1, 1, 1, 1 },
+        new[] { 3, 2, 1, 1, 1 },
+        new[] { 3, 2, 1, 1, 1 },
         new[] { 3, 2, 1, 1, 1 },
         new[] { 4, 2, 1, 1 },
-        new[] { 3, 3, 2 }
+        new[] { 4, 2, 1, 1 },
+        new[] { 3, 3, 2 },
+        new[] { 5, 2, 1 }
     };
 
     private static readonly int[][] _falseDistributions =
     {
         new[] { 1, 1, 1, 1, 1, 1, 1, 1 },
         new[] { 2, 2, 1, 1, 1, 1 },
+        new[] { 2, 2, 1, 1, 1, 1 },
+        new[] { 2, 2, 2, 1, 1 },
         new[] { 2, 2, 2, 1, 1 },
         new[] { 2, 2, 2, 2 },
         new[] { 3, 1, 1, 1, 1, 1 },
         new[] { 3, 2, 2, 1 },
+        new[] { 3, 2, 2, 1 },
         new[] { 3, 3, 1, 1 },
         new[] { 4, 2, 2 },
         new[] { 4, 3, 1 }
+    };
+
+    public Sprite[] GreenLetterSprites;
+
+    private static readonly string[] _congratulatoryMessages = new string[]
+    {
+        "GOODWORK", "WELLDONE", "NICEWORK", "GOODGAME", "VERYNICE", "HIGHFIVE", "HELLYEAH", "VERYCOOL", "MEGACOOL", "CONGRATS", "FABULOUS", "CHAMPION", "FLAWLESS", "SPLENDID", "COMPLETE", "LOVEBLAN"
     };
 
     private void Start()
@@ -78,16 +93,17 @@ public class OneTruePairScript : MonoBehaviour
         _originalScales = ScreenSpriteRends.Select(sr => sr.transform.localScale).ToArray();
         ClearScreens();
 
-        int minSprites = Math.Max(_trueDistributions.Min(d => d.Length), _falseDistributions.Min(d => d.Length));
-
-        foreach (var pool in new[] { ColorSprites, LetterSprites, NumberSprites, ShapeSprites, FlagSprites, AstrologySprites, TunnelSprites, EmojiSprites })
+        _spriteOptions.AddRange(new[]
         {
-            if (pool == null)
-                continue;
-            var distinct = pool.Where(s => s != null).Distinct().ToArray();
-            if (distinct.Length >= minSprites)
-                _spriteOptions.Add(distinct);
-        }
+            ColorSprites,
+            LetterSprites,
+            NumberSprites,
+            ShapeSprites,
+            FlagSprites,
+            AstrologySprites,
+            TunnelSprites,
+            EmojiSprites
+        });
 
         ActivateSel.OnInteract += ActivatePress;
     }
@@ -182,9 +198,31 @@ public class OneTruePairScript : MonoBehaviour
         Debug.LogFormat("[One True Pair #{0}] Module solved.", _moduleId);
         Module.HandlePass();
         Audio.PlaySoundAtTransform("nothing-dm-solve", transform);
+        yield return StartCoroutine(PlaySolveAnimation());
     }
 
-    private IEnumerator PlaySingleStageAnimation(int[] revealOrder, Sprite[] sprites, float start)
+    private int[] GenerateRandomNumbers(int maxCount, bool isTrue)
+    {
+        var distribution = (isTrue ? _trueDistributions : _falseDistributions).Where(d => d.Length <= maxCount).ToArray().PickRandom();
+        var available = Enumerable.Range(0, maxCount).ToArray().Shuffle();
+        return distribution.SelectMany((count, ix) => Enumerable.Repeat(available[ix], count)).ToArray().Shuffle();
+    }
+
+    private IEnumerator PlaySolveAnimation()
+    {
+        var messages = _congratulatoryMessages.ToArray().Shuffle().Take(2).ToArray();
+        var order = Enumerable.Range(0, _screenCount).ToArray();
+        float start = Time.time;
+
+        for (int i = 0; i < messages.Length; i++)
+        {
+            var sprites = messages[i].Select(c => GreenLetterSprites[c - 'A']).ToArray();
+            yield return StartCoroutine(PlaySingleStageAnimation(order, sprites, start + i * _stageDuration, false));
+            ClearScreens();
+        }
+    }
+
+    private IEnumerator PlaySingleStageAnimation(int[] revealOrder, Sprite[] sprites, float start, bool acceptInput = true)
     {
         for (int beat = 0; beat < _screenCount * 2; beat++)
         {
@@ -203,7 +241,7 @@ public class OneTruePairScript : MonoBehaviour
                 _pulseCoroutines[ix] = StartCoroutine(PulseIn(ix, sprites[ix], beatStart));
             else
             {
-                _acceptingInput = true;
+                _acceptingInput = acceptInput;
                 _pulseCoroutines[ix] = StartCoroutine(PulseOut(ix, beatStart));
             }
         }
@@ -263,15 +301,6 @@ public class OneTruePairScript : MonoBehaviour
         }
     }
 
-    private int[] GenerateRandomNumbers(int maxCount, bool isTrue)
-    {
-        var distribution = (isTrue ? _trueDistributions : _falseDistributions)
-            .Where(d => d.Length <= maxCount).ToArray().PickRandom();
-        var available = Enumerable.Range(0, maxCount).ToArray().Shuffle();
-        return distribution.SelectMany((count, ix) => Enumerable.Repeat(available[ix], count))
-            .ToArray().Shuffle();
-    }
-
     private IEnumerator AnimateSwitch(bool dir)
     {
         float rotStart = SwitchObj.transform.localEulerAngles.y;
@@ -294,11 +323,7 @@ public class OneTruePairScript : MonoBehaviour
 
     private Vector3 GetSpriteScale(int ix, Sprite sprite)
     {
-        var multiplier =
-            FlagSprites.Contains(sprite) ? FlagScaleMultiplier :
-            EmojiSprites.Contains(sprite) ? EmojiScaleMultiplier :
-            AstrologySprites.Contains(sprite) ? AstrologyScaleMultiplier :
-            1f;
+        var multiplier = FlagSprites != null && FlagSprites.Contains(sprite) ? FlagScaleMultiplier : EmojiSprites != null && EmojiSprites.Contains(sprite) ? EmojiScaleMultiplier : AstrologySprites != null && AstrologySprites.Contains(sprite) ? AstrologyScaleMultiplier : 1f;
         return _originalScales[ix] * multiplier;
     }
 }
