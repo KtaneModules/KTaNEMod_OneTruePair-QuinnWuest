@@ -2299,15 +2299,29 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 532ade0789d939041bebd8251cd24fb5, type: 3}
   - {fileID: 21300000, guid: 55ab900a3490940418b4ff59cd62ba16, type: 3}
   - {fileID: 21300000, guid: 1debf28a0febe0a448fc82adf47fabcb, type: 3}
-  ArrowSprites:
-  - {fileID: 21300000, guid: aaf115cc042e7404eb4189cae0ab84e7, type: 3}
-  - {fileID: 21300000, guid: 003c321bc14dede4dbab3a9c8da660d9, type: 3}
-  - {fileID: 21300000, guid: c8f4665a1b1342043b7dfe20fc52e7e0, type: 3}
-  - {fileID: 21300000, guid: 4a83812cdd284ea41a7b6e5de9958241, type: 3}
-  - {fileID: 21300000, guid: 6d82fdefbb469ee4f93568a4476c34b1, type: 3}
-  - {fileID: 21300000, guid: 818e8bcfa194fc8439a2ec094d83deff, type: 3}
-  - {fileID: 21300000, guid: 9fd60621d71a63e4f9dc9fe24bac00a7, type: 3}
-  - {fileID: 21300000, guid: d1f606f98b8a6ba459a09ba7e29d2660, type: 3}
+  AstrologySprites:
+  - {fileID: 21300000, guid: fa93dedb981129545a52aae8bbc3718c, type: 3}
+  - {fileID: 21300000, guid: d34bec57ba7fe6b4d8ab55d8b14f02d1, type: 3}
+  - {fileID: 21300000, guid: 3f75bb81cd9642747b72e28016f3bffa, type: 3}
+  - {fileID: 21300000, guid: f9f2bf1f56e32d04995a0c1cca1157c5, type: 3}
+  - {fileID: 21300000, guid: 8dc03f6d564ce12488c089248f46c849, type: 3}
+  - {fileID: 21300000, guid: dc4a8da5b0fc6a9468fa730af26ecd9d, type: 3}
+  - {fileID: 21300000, guid: 2ee534b9885ff8045a9106efbd256865, type: 3}
+  - {fileID: 21300000, guid: d063e79faa9e85f40ad4c87b8dc7ac0a, type: 3}
+  - {fileID: 21300000, guid: 3dadb25580778c5408d224dc74390c35, type: 3}
+  - {fileID: 21300000, guid: 3d323dae245650e44bc36f56f43a7eaa, type: 3}
+  - {fileID: 21300000, guid: ab58f349a2c05254c8992d4336b59210, type: 3}
+  - {fileID: 21300000, guid: 13d5632f5613ff5448cdbffd3124578f, type: 3}
+  - {fileID: 21300000, guid: be7f545c75bd6024ea3c290dad8ae57a, type: 3}
+  - {fileID: 21300000, guid: 24e139c968d525c48a2a46548892dcfc, type: 3}
+  - {fileID: 21300000, guid: 5d9fde246d683eb44bec5c2d51a6b1d3, type: 3}
+  - {fileID: 21300000, guid: ae0e1e8dff368bc4c8e603ccfa3ed707, type: 3}
+  - {fileID: 21300000, guid: 1b85c04109aa7ae4f8fba8dd6db4e96a, type: 3}
+  - {fileID: 21300000, guid: 42fb8575af01e6141a5edffc8798eaf7, type: 3}
+  - {fileID: 21300000, guid: 43ebdc6a7e68735449e970d5fff40ad6, type: 3}
+  - {fileID: 21300000, guid: 1f3ada1b08fda114997710d7ea5c7185, type: 3}
+  - {fileID: 21300000, guid: 2759fb4aa8313bc4aae13482970f3d1b, type: 3}
+  - {fileID: 21300000, guid: 5fa3f38bda7b62d4783fb7468dbf0c90, type: 3}
   TunnelSprites:
   - {fileID: 21300000, guid: 92872fe5329fd9d4681657b71e86dcd7, type: 3}
   - {fileID: 21300000, guid: ca6ed244791c2fc4797b32e655dff98f, type: 3}

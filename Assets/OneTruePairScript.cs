@@ -23,12 +23,13 @@ public class OneTruePairScript : MonoBehaviour
     public Sprite[] NumberSprites;
     public Sprite[] ShapeSprites;
     public Sprite[] FlagSprites;
-    public Sprite[] ArrowSprites;
+    public Sprite[] AstrologySprites;
     public Sprite[] TunnelSprites;
     public Sprite[] EmojiSprites;
 
     private float FlagScaleMultiplier = 6f;
     private float EmojiScaleMultiplier = 2f;
+    private float AstrologyScaleMultiplier = 4f;
 
     private readonly List<Sprite[]> _spriteOptions = new List<Sprite[]>();
 
@@ -74,18 +75,12 @@ public class OneTruePairScript : MonoBehaviour
     {
         _moduleId = _moduleIdCounter++;
 
-        if (ScreenSpriteRends == null || ScreenSpriteRends.Length != _screenCount || ScreenSpriteRends.Any(sr => sr == null) || ScreenSpriteRends.Distinct().Count() != _screenCount || ActivateSel == null || SwitchObj == null || Module == null || Audio == null)
-        {
-            Debug.LogErrorFormat("[One True Pair #{0}] Inspector setup incomplete.", _moduleId);
-            return;
-        }
-
         _originalScales = ScreenSpriteRends.Select(sr => sr.transform.localScale).ToArray();
         ClearScreens();
 
         int minSprites = Math.Max(_trueDistributions.Min(d => d.Length), _falseDistributions.Min(d => d.Length));
 
-        foreach (var pool in new[] { ColorSprites, LetterSprites, NumberSprites, ShapeSprites, FlagSprites, ArrowSprites, TunnelSprites, EmojiSprites })
+        foreach (var pool in new[] { ColorSprites, LetterSprites, NumberSprites, ShapeSprites, FlagSprites, AstrologySprites, TunnelSprites, EmojiSprites })
         {
             if (pool == null)
                 continue;
@@ -93,13 +88,7 @@ public class OneTruePairScript : MonoBehaviour
             if (distinct.Length >= minSprites)
                 _spriteOptions.Add(distinct);
         }
-        if (_spriteOptions.Count == 0)
-        {
-            Debug.LogWarningFormat("[One True Pair #{0}] No usable sprite categories. Assign at least {1} distinct sprites to one category.", _moduleId, minSprites);
-            return;
-        }
 
-        Debug.LogFormat("[One True Pair #{0}] Loaded {1} usable sprite categories.", _moduleId, _spriteOptions.Count);
         ActivateSel.OnInteract += ActivatePress;
     }
 
@@ -298,7 +287,11 @@ public class OneTruePairScript : MonoBehaviour
 
     private Vector3 GetSpriteScale(int ix, Sprite sprite)
     {
-        var multiplier = FlagSprites.Contains(sprite) ? FlagScaleMultiplier : EmojiSprites.Contains(sprite) ? EmojiScaleMultiplier : 1f;
+        var multiplier =
+            FlagSprites.Contains(sprite) ? FlagScaleMultiplier :
+            EmojiSprites.Contains(sprite) ? EmojiScaleMultiplier :
+            AstrologySprites.Contains(sprite) ? AstrologyScaleMultiplier :
+            1f;
         return _originalScales[ix] * multiplier;
     }
 }
