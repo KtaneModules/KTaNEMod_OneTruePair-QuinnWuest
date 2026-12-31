@@ -112,7 +112,7 @@ public class OneTruePairScript : MonoBehaviour
         _acceptingInput = false;
         _stageFlipped = false;
         ClearScreens();
-        SetSwitch(true);
+        SetSwitch(!_switchFlipped);
         _isActivated = true;
         StartCoroutine(PlayAnimation());
         return false;
@@ -145,11 +145,19 @@ public class OneTruePairScript : MonoBehaviour
 
             var revealOrder = Enumerable.Range(0, _screenCount).ToArray().Shuffle();
 
-            bool expectedFlip = indices.GroupBy(i => i).Count(g => g.Count() == 2) == 1;
+            var pairs = sprites.GroupBy(s => s).Where(g => g.Count() == 2).Select(g => g.Key.name).ToArray();
+            bool expectedFlip = pairs.Length == 1;
 
-            Debug.LogFormat("[One True Pair #{0}] Stage {1}: {2}. Flip: {3}.", _moduleId, round + 1, string.Join(", ", sprites.Select(s => s.name).ToArray()), expectedFlip);
+            Debug.LogFormat("[One True Pair #{0}] Stage {1}: {2}.", _moduleId, round + 1, sprites.Select(s => s.name).ToArray().Join(", "));
 
-            Audio.PlaySoundAtTransform($"nothing-dm-{(round + 1):00}", transform);
+            if (expectedFlip)
+                Debug.LogFormat("[One True Pair #{0}] There is exactly one pair! ({1}) Flip the switch.", _moduleId, pairs.Single());
+            else if (pairs.Length == 0)
+                Debug.LogFormat("[One True Pair #{0}] There are no pairs. Do not flip the switch.", _moduleId);
+            else
+                Debug.LogFormat("[One True Pair #{0}] There are multiple pairs ({1}). Do not flip the switch.", _moduleId, pairs.Join(", "));
+
+            Audio.PlaySoundAtTransform($"nothing-dm-{round + 1:00}", transform);
             yield return StartCoroutine(PlaySingleStageAnimation(revealOrder, sprites, stageStart));
 
             _acceptingInput = false;
@@ -161,7 +169,6 @@ public class OneTruePairScript : MonoBehaviour
 
                 _stageFlipped = false;
                 _isActivated = false;
-                SetSwitch(false);
                 Module.HandleStrike();
                 yield break;
             }
